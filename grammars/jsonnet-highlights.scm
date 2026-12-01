@@ -26,10 +26,11 @@
 [
   (local)
   (tailstrict)
-  "function"
+] @keyword.control.jsonnet
+[
   "assert"
   "error"
-] @keyword.control.jsonnet
+] @keyword.control.exception.jsonnet
 
 [
   (dollar)
@@ -83,57 +84,21 @@
   "importbin"
 ] @keyword.control.import.jsonnet
 
-; References
-
-; Make reference same color as parameter
-; (may incur performance issues on big files)
-; Depends on locals.scm
-((id) @variable.parameter.jsonnet
- )
-
-((id) @entity.name.function.reference.jsonnet
- )
-
-((id) @variable.other.jsonnet
- )
-((id) @keyword.control.directive.define.jsonnet
- )
-
-; References do not apply to static field IDs
-; Workaround for `(#is-not? local)` not supported
-(fieldname (id) @variable.other.member.jsonnet)
-(fieldname (string
-             (string_start) @markup.bold.jsonnet
-             (string_content) @variable.other.member.jsonnet
-             (string_end) @markup.bold.jsonnet
-           ))
-
-; But it does apply if ID in an expression
-(fieldname
- ("["
-  (id) @variable.parameter.jsonnet
-  "]"
-  ))
-(fieldname
- ("["
-  (id) @keyword.control.directive.define.jsonnet
-  "]"
-  ))
+; Bracketed keys are expressions, even when they contain a single name or string.
+((fieldname (id) @variable.other.member.jsonnet)
+  (#is? test.typeAt "parent.firstChild id"))
+((fieldname (string (string_content) @variable.other.member.jsonnet))
+  (#is? test.typeAt "parent.parent.firstChild string"))
 
 ; Functions
-(field
-  function: (fieldname (id) @entity.name.function.jsonnet))
-(field
-  function: (fieldname
-              (string
-                (string_start) @markup.bold.jsonnet
-                (string_content) @entity.name.function.jsonnet
-                (string_end) @markup.bold.jsonnet
-              )))
+((field function: (fieldname (id) @entity.name.function.jsonnet))
+  (#is? test.typeAt "parent.firstChild id"))
+((field function: (fieldname (string (string_content) @entity.name.function.jsonnet)))
+  (#is? test.typeAt "parent.parent.firstChild string"))
 (param
   identifier: (id) @variable.parameter.jsonnet)
 
-(bind (id) @keyword.control.directive.define.jsonnet)
+(bind !function . (id) @keyword.control.directive.define.jsonnet)
 (bind function: (id) @entity.name.function.jsonnet)
 
 ; Function call
@@ -152,14 +117,6 @@
     )
   )?
   ")"
-)
-
-; Emphasize implicit plus usage
-(implicit_plus
-  (_ "}"? @markup.other.danger.jsonnet)
-  (object
-    "{" @markup.other.danger.jsonnet
-  )
 )
 
 ; ERROR

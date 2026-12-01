@@ -16,6 +16,33 @@ describe("Jsonnet Tree-sitter grammar", () => {
     await runGrammarTests(path.join(__dirname, "fixtures", "sample.jsonnet"), /\/\//);
   });
 
+  it("distinguishes identifier references from definitions and literal field names", async () => {
+    const lines = [
+      "local key = name;",
+      "local render(value) = other;",
+      "{ [key]: value, static: other, 'quoted': other }",
+    ];
+    const editor = await lumine.workspace.open();
+    editor.setGrammar(lumine.grammars.grammarForScopeName("source.jsonnet"));
+    editor.setText(lines.join("\n"));
+    await editor.whenGrammarSettled();
+
+    const scopes = (row, text) =>
+      editor.scopeDescriptorForBufferPosition([row, lines[row].indexOf(text)]).getScopesArray();
+    const definition = "keyword.control.directive.define.jsonnet";
+    const member = "variable.other.member.jsonnet";
+    expect(scopes(0, "key")).toContain(definition);
+    expect(scopes(0, "name")).not.toContain(definition);
+    expect(scopes(1, "render")).toContain("entity.name.function.jsonnet");
+    expect(scopes(1, "value")).toContain("variable.parameter.jsonnet");
+    expect(scopes(1, "other")).not.toContain(definition);
+    expect(scopes(2, "key")).toContain("variable.other.jsonnet");
+    expect(scopes(2, "key")).not.toContain(member);
+    expect(scopes(2, "key")).not.toContain("variable.parameter.jsonnet");
+    expect(scopes(2, "static")).toContain(member);
+    expect(scopes(2, "quoted")).toContain(member);
+  });
+
   it("keeps independent parses isolated after an unfinished string", async () => {
     const grammar = lumine.grammars.grammarForScopeName("source.jsonnet");
     const language = await grammar.getLanguage();
