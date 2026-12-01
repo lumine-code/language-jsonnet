@@ -14,5 +14,9 @@
 //      ^ punctuation.separator.key-value.visibility
 //         ^ constant.numeric
 
+  binary: importbin "payload.bin",
+//        ^ keyword.control.import
+//                  ^ string
+
 }
 // <- punctuation.definition.object.end.bracket.curly

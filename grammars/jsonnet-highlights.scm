@@ -78,8 +78,9 @@
 
 ; Imports
 [
-  (import)
-  (importstr)
+  "import"
+  "importstr"
+  "importbin"
 ] @keyword.control.import.jsonnet
 
 ; References

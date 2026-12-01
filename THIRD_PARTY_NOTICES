@@ -37,6 +37,9 @@ Ref: a990cda8409584f4f459944c6097a18f6e563b7c
 Parser source: github:lumine-code/tree-sitter-jsonnet#a990cda8409584f4f459944c6097a18f6e563b7c
 Resolved commit: a990cda8409584f4f459944c6097a18f6e563b7c
 
+Parser source: github:lumine-code/tree-sitter-jsonnet#29cef1c169835a7bc64fd5858df112c936f345d6
+Resolved commit: 29cef1c169835a7bc64fd5858df112c936f345d6
+
 Original file: LICENSE
 
 MIT License
