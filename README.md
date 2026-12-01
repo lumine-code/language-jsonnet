@@ -4,7 +4,7 @@ Jsonnet language support.
 
 ## Features
 
-- **Grammars**: provides Tree-sitter grammars, built from [tree-sitter-jsonnet](https://github.com/sourcegraph/tree-sitter-jsonnet).
+- **Grammars**: provides Tree-sitter grammars, built from [tree-sitter-jsonnet](https://github.com/lumine-code/tree-sitter-jsonnet).
 - **Syntax highlighting**: objects, comprehensions, functions and the field-visibility operators.
 - **Visibility**: `::` and `:::` are scoped apart from a plain `:`, since they decide whether a field reaches the output.
 - **Folding**: folds objects and arrays.

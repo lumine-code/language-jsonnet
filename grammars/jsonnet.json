@@ -14,7 +14,7 @@
     // Pin a tag or a full SHA, never a branch. Verify the ref is on the main
     // line before trusting it — `gh api repos/OWNER/REPO/compare/<ref>...HEAD`
     // reporting `diverged` or a nonzero `behind` means it is not.
-    "parserSource": "github:sourcegraph/tree-sitter-jsonnet#ddd075f1939aed8147b7aa67f042eda3fce22790",
+    "parserSource": "github:lumine-code/tree-sitter-jsonnet#a990cda8409584f4f459944c6097a18f6e563b7c",
     "wasmBuildTool": "tree-sitter-cli#v0.27.2",
     "grammar": "jsonnet.wasm",
     "localsQuery": "jsonnet-locals.scm",
