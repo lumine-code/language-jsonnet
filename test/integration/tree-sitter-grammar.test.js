@@ -1,3 +1,5 @@
+const { describe, beforeEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 const path = require("path");
 
 // Asserts the scopes the grammar actually produces, using the fixture beside
@@ -13,7 +15,7 @@ describe("Jsonnet Tree-sitter grammar", () => {
   });
 
   it("tokenizes the fixture", async () => {
-    await runGrammarTests(path.join(__dirname, "fixtures", "sample.jsonnet"), /\/\//);
+    await runGrammarTests(path.join(__dirname, "../../spec/fixtures", "sample.jsonnet"), /\/\//);
   });
 
   it("distinguishes identifier references from definitions and literal field names", async () => {
@@ -31,16 +33,16 @@ describe("Jsonnet Tree-sitter grammar", () => {
       editor.scopeDescriptorForBufferPosition([row, lines[row].indexOf(text)]).getScopesArray();
     const definition = "keyword.control.directive.define.jsonnet";
     const member = "variable.other.member.jsonnet";
-    expect(scopes(0, "key")).toContain(definition);
-    expect(scopes(0, "name")).not.toContain(definition);
-    expect(scopes(1, "render")).toContain("entity.name.function.jsonnet");
-    expect(scopes(1, "value")).toContain("variable.parameter.jsonnet");
-    expect(scopes(1, "other")).not.toContain(definition);
-    expect(scopes(2, "key")).toContain("variable.other.jsonnet");
-    expect(scopes(2, "key")).not.toContain(member);
-    expect(scopes(2, "key")).not.toContain("variable.parameter.jsonnet");
-    expect(scopes(2, "static")).toContain(member);
-    expect(scopes(2, "quoted")).toContain(member);
+    assert.ok(scopes(0, "key").includes(definition));
+    assert.ok(!scopes(0, "name").includes(definition));
+    assert.ok(scopes(1, "render").includes("entity.name.function.jsonnet"));
+    assert.ok(scopes(1, "value").includes("variable.parameter.jsonnet"));
+    assert.ok(!scopes(1, "other").includes(definition));
+    assert.ok(scopes(2, "key").includes("variable.other.jsonnet"));
+    assert.ok(!scopes(2, "key").includes(member));
+    assert.ok(!scopes(2, "key").includes("variable.parameter.jsonnet"));
+    assert.ok(scopes(2, "static").includes(member));
+    assert.ok(scopes(2, "quoted").includes(member));
   });
 
   it("keeps independent parses isolated after an unfinished string", async () => {
@@ -52,10 +54,10 @@ describe("Jsonnet Tree-sitter grammar", () => {
 
     try {
       const unfinished = await first.parse('"still typing');
-      expect(unfinished.rootNode.hasError).toBe(true);
+      assert.equal(unfinished.rootNode.hasError, true);
       const valid = await second.parse(block);
-      expect(valid.rootNode.hasError).toBe(false);
-      expect(valid.rootNode.firstNamedChild?.firstNamedChild?.text).toBe("|||-");
+      assert.equal(valid.rootNode.hasError, false);
+      assert.equal(valid.rootNode.firstNamedChild?.firstNamedChild?.text, "|||-");
     } finally {
       first.close();
       second.close();
